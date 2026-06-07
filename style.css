@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow-x:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+font-family:'Caveat',cursive;
+}
+
+.card{
+width:98%;
+max-width:1200px;
+height:95vh;
+background:#b85700;
+border-radius:10px;
+transform:rotate(-8deg);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+position:relative;
+overflow:hidden;
+}
+
+h1{
+font-size:5rem;
+color:#000;
+text-align:center;
+line-height:1.2;
+
+opacity:0;
+animation:titleAnim 1.5s ease forwards;
+}
+
+h2{
+font-size:4rem;
+color:#000;
+margin-top:20px;
+
+opacity:0;
+animation:titleAnim 1.5s ease forwards;
+animation-delay:1s;
+}
+
+.buttons{
+margin-top:60px;
+display:flex;
+gap:220px;
+
+position:relative;
+width: 800px;
+height: 220px;
+
+justify-content: center;
+align-items: center;
+
+opacity:0;
+animation:btnAnim 1s ease forwards;
+animation-delay:2s;
+animation-fill-mode:forwards;
+}
+
+button{
+width:210px;
+height:70px;
+border:none;
+border-radius:50px;
+font-size:2.2rem;
+font-family:'Caveat',cursive;
+cursor:pointer;
+
+background:linear-gradient(
+to bottom,
+#ff6f61,
+#ff4d4d,
+#c71f1f
+);
+
+box-shadow:
+0 8px 15px rgba(0,0,0,.3),
+inset 0 2px 3px rgba(255,255,255,.3);
+
+color:#000;
+}
+
+#no{
+position:relative;
+opacity:1;
+z-index:20;
+}
+
+.glow{
+position:absolute;
+width:12px;
+height:12px;
+background:#ffb347;
+border-radius:50%;
+filter:blur(5px);
+animation:float linear infinite;
+pointer-events:none;
+}
+
+#no{
+animation: btnAnim 1s ease forwards;
+animation-delay:2.5s;
+}
+
+@keyframes float{
+0%{
+opacity:1;
+transform:translateY(20px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes titleAnim{
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes btnAnim{
+0%{
+opacity:0;
+transform:translateY(20px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+ 
+@media (max-width:768px){
+
+.card{
+    width:95%;
+    height:90vh;
+    transform:rotate(-4deg);
+}
+
+h1{
+    font-size:2.5rem;
+}
+
+h2{
+    font-size:2rem;
+}
+
+.buttons{
+    width:100%;
+    gap:20px;
+    flex-wrap:wrap;
+    height:auto;
+}
+
+button{
+    width:140px;
+    height:55px;
+    font-size:1.5rem;
+}
+
+}
